@@ -1,0 +1,12 @@
+{
+  "name": "kha_slug",
+  "url": "https://github.com/khmkit/kha_slug",
+  "license": "MIT",
+  "tags": ["kha", "slug", "font", "cross"],
+  "description": "GPU vector font rendering for Kha using the Slug algorithm.",
+  "version": "0.1.0",
+  "classPath": "Sources/",
+  "releasenote": "Initial release.",
+  "contributors": ["RblSb"],
+  "dependencies": {}
+}

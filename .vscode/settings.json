@@ -1,0 +1,32 @@
+{
+	"kha.defaultTarget": "HTML5 (Web)",
+	"haxe.exclude": [
+		"js.html.audio",
+		"js.html.eme",
+		"js.html.idb",
+		"js.html.midi",
+		"js.html.push",
+		"js.html.rtc",
+		"js.html.svg",
+		"js.lib.intl",
+		"js.lib.webassembly",
+		"js.html.webgl",
+		"js.html.Audio",
+
+		"kha.audio2.ogg",
+		"kha.graphics1",
+		"kha.graphics5_",
+		"kha.netsync",
+
+		"haxe.display",
+		"haxe.rtti"
+	],
+	"[haxe]": {
+		"editor.formatOnSave": true,
+		"editor.formatOnPaste": false
+	},
+	"editor.codeActionsOnSave": {
+		"source.sortImports": "explicit",
+		"source.fixAll": "explicit"
+	}
+}

@@ -1,0 +1,42 @@
+name: Windows (Direct3D 11)
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+
+jobs:
+  build:
+
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Clone Kha
+      run: git clone --recursive --shallow-submodules --depth 1 https://github.com/Kode/Kha.git Kha
+
+    - name: Get Node.js
+      run: git clone https://github.com/Kode/nodejs_bin.git --depth 1
+
+    - name: Compile
+      run: |
+        $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+        $vs18 = & $vswhere -products * -version "[18.0,19.0)" -property installationPath
+        $vsVer = if ($vs18) { "vs2026" } else { "vs2022" }
+        .\nodejs_bin\node.exe Kha\make.js -v $vsVer -g direct3d11 --kha Kha --from Test --to build --compile
+
+    - name: List build output
+      if: always()
+      run: if (Test-Path build) { Get-ChildItem -Recurse build | Where-Object { !$_.PSIsContainer } | Select-Object FullName }
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: SlugTest-windows-dx11
+        path: |
+          build/windows-build/x64/*/SlugTest.exe
+          build/windows/
