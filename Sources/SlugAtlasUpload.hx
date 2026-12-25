@@ -15,8 +15,14 @@ import kha.graphics4.TextureFormat;
 
 #if (kha_cpp && kha_opengl)
 @:cppFileCode("
+// older khamake versions can define kha_opengl for Vulkan builds on Android and Linux
+#ifdef KINC_OPENGL
 #include <kinc/global.h>
 #include <kinc/backend/graphics4/ogl.h>
+static constexpr bool slugHasOpenGL = true;
+#else
+static constexpr bool slugHasOpenGL = false;
+#endif
 ")
 #end
 @:allow(SlugFont)
@@ -24,7 +30,7 @@ import kha.graphics4.TextureFormat;
 class SlugAtlasUpload {
 	static function supportsRegions():Bool {
 		#if (kha_cpp && kha_opengl)
-		return true;
+		return untyped __cpp__("slugHasOpenGL");
 		#elseif (kha_html5 && kha_webgl && !kha_html5worker)
 		return SystemImpl.gl2;
 		#else
@@ -84,10 +90,12 @@ class SlugAtlasUpload {
 
 	#if (kha_cpp && kha_opengl)
 	@:functionCode("
+		#ifdef KINC_OPENGL
 		const GLenum rgbaInteger = 0x8D99; // GL_RGBA_INTEGER
 		glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, width, height, curves ? GL_RGBA : rgbaInteger,
 		                curves ? GL_FLOAT : GL_UNSIGNED_SHORT, data->b->Pointer() + offset);
 		glCheckErrors();
+		#endif
 	")
 	static function uploadGL(data:Bytes, offset:Int, x:Int, y:Int, width:Int, height:Int, curves:Bool):Void {}
 	#end
